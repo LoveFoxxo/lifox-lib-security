@@ -1,0 +1,20 @@
+openssl_conf = lifox_init
+
+[lifox_init]
+providers = lifox_providers
+
+[lifox_providers]
+default = default_section
+lifox-oqs-accel = accel_section
+# Enable only after installing oqs-provider into the same module directory:
+# oqsprovider = oqs_section
+
+[default_section]
+activate = 1
+
+[accel_section]
+module = /usr/lib/lifox-openssl/lib64/ossl-modules/lifox-oqs-accel.so
+activate = 1
+
+[oqs_section]
+activate = 1

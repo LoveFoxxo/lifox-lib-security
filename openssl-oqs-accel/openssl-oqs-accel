@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+root=${LIFOX_OPENSSL_ROOT:-/usr/lib/lifox-openssl}
+export OPENSSL_CONF=${OPENSSL_CONF:-/etc/lifox/ssl/openssl.cnf}
+export OPENSSL_MODULES=${OPENSSL_MODULES:-$root/lib64/ossl-modules}
+exec "$root/bin/openssl" "$@"
